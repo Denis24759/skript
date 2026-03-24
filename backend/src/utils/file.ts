@@ -1,9 +1,10 @@
 import fs from "fs";
 
-export const readJSON = (path: string) => {
-    return JSON.parse(fs.readFileSync(path, "utf-8"));
+export const readJSON = <T>(path: string): T => {
+    const data = fs.readFileSync(path, "utf-8");
+    return data ? JSON.parse(data) : [];
 };
 
-export const writeJSON = (path: string, data: any) => {
+export const writeJSON = <T>(path: string, data: T) => {
     fs.writeFileSync(path, JSON.stringify(data, null, 2));
 };
